@@ -478,7 +478,7 @@ a:focus-visible {
 .number-grid {
   --grid-size: 5;
   position: relative;
-  width: min(100%, 570px);
+  width: min(100%, 485px);
   aspect-ratio: 1;
   display: grid;
   grid-template-columns: repeat(var(--grid-size), 1fr);
