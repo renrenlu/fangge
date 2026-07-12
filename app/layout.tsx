@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "专注方格",
       description: "阅读前 · 3 分钟专注热身",
       type: "website",
-      images: [{ url: `${origin}/og.png`, width: 1728, height: 896, alt: "专注方格阅读热身工具" }],
+      images: [{ url: `${origin}/og.png`, width: 1536, height: 1024, alt: "专注方格阅读热身工具" }],
     },
     twitter: {
       card: "summary_large_image",

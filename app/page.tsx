@@ -186,6 +186,7 @@ export default function Home() {
         <p>
           保持视线在方格中央，用余光依次找到数字。<br />
           不追求一次最快，追求每一次更专注。
+          <span className="soft-tag">slow focus · clear mind</span>
         </p>
       </section>
 

@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4f1e9;
-  --surface: #fbfaf6;
-  --ink: #1c2925;
-  --muted: #6f7771;
-  --line: #d9d8cf;
-  --green: #1c6b57;
-  --green-soft: #dfece6;
-  --coral: #e46d52;
-  --yellow: #f0c75e;
-  --shadow: 0 24px 70px rgba(41, 53, 47, 0.1);
+  --paper: #f8f4ee;
+  --surface: #fffdf9;
+  --ink: #3c4640;
+  --muted: #8b918a;
+  --line: #e8e0d8;
+  --green: #819a88;
+  --green-deep: #62786a;
+  --green-soft: #e9f0ea;
+  --coral: #df9b8e;
+  --pink-soft: #f6e8e3;
+  --yellow: #e8c987;
+  --shadow: 0 26px 80px rgba(91, 83, 75, 0.1);
 }
 
 * {
@@ -23,7 +25,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--paper);
+  background:
+    radial-gradient(circle at 8% 18%, rgba(223, 155, 142, 0.13) 0 110px, transparent 111px),
+    radial-gradient(circle at 94% 44%, rgba(129, 154, 136, 0.12) 0 150px, transparent 151px),
+    var(--paper);
   color: var(--ink);
   font-family: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
 }
@@ -45,8 +50,35 @@ a:focus-visible {
 }
 
 .app {
+  position: relative;
   min-height: 100vh;
   overflow: hidden;
+}
+
+.app::before,
+.app::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.app::before {
+  width: 280px;
+  height: 280px;
+  top: 190px;
+  left: -195px;
+  border: 1px solid rgba(223, 155, 142, 0.34);
+}
+
+.app::after {
+  width: 190px;
+  height: 190px;
+  top: 700px;
+  right: -95px;
+  background: rgba(232, 201, 135, 0.08);
+  border: 1px solid rgba(232, 201, 135, 0.2);
 }
 
 .topbar {
@@ -56,7 +88,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(28, 41, 37, 0.15);
+  border-bottom: 1px solid rgba(115, 105, 95, 0.11);
 }
 
 .brand {
@@ -73,14 +105,17 @@ a:focus-visible {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
-  background: var(--ink);
-  border-radius: 4px;
-  transform: rotate(-3deg);
+  background: #fffaf6;
+  border: 1px solid rgba(129, 154, 136, 0.42);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(93, 110, 98, 0.1);
+  transform: rotate(-5deg);
 }
 
 .brand-mark i {
   display: block;
-  border: 1px solid rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(129, 154, 136, 0.46);
+  border-radius: 3px;
 }
 
 .brand-mark i:nth-child(2) {
@@ -94,8 +129,10 @@ a:focus-visible {
 }
 
 .brand strong {
-  font-size: 17px;
-  letter-spacing: 0.16em;
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
 }
 
 .brand small {
@@ -127,7 +164,8 @@ a:focus-visible {
   height: 38px;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 6px 18px rgba(92, 85, 78, 0.06);
   cursor: pointer;
   font-size: 11px;
   font-weight: 700;
@@ -139,8 +177,9 @@ a:focus-visible {
 }
 
 .intro {
+  position: relative;
   width: min(1180px, calc(100% - 48px));
-  margin: 62px auto 44px;
+  margin: 70px auto 48px;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   align-items: end;
@@ -148,8 +187,12 @@ a:focus-visible {
 }
 
 .eyebrow {
-  display: inline-block;
-  color: var(--coral);
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: #b77165;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -161,13 +204,25 @@ a:focus-visible {
 .result-card h2 {
   margin: 17px 0 0;
   font-family: "Songti SC", "STSong", serif;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.045em;
 }
 
 .intro h1 {
+  position: relative;
   font-size: clamp(42px, 5vw, 70px);
-  line-height: 1.05;
+  line-height: 1.12;
+  color: #414c45;
+}
+
+.intro h1::after {
+  content: "✦";
+  position: absolute;
+  margin: 5px 0 0 17px;
+  color: var(--coral);
+  font-family: serif;
+  font-size: 22px;
+  font-weight: 400;
 }
 
 .intro p {
@@ -177,19 +232,49 @@ a:focus-visible {
   line-height: 2;
 }
 
+.soft-tag {
+  width: fit-content;
+  margin-top: 15px;
+  padding-bottom: 3px;
+  display: block;
+  border-bottom: 1px solid rgba(129, 154, 136, 0.45);
+  color: var(--green-deep);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 9px;
+  font-style: italic;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+}
+
 .trainer-shell {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr);
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
-  border: 1px solid rgba(28, 41, 37, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 30px;
   box-shadow: var(--shadow);
 }
 
+.trainer-shell::after {
+  content: "focus / 01";
+  position: absolute;
+  right: 22px;
+  bottom: 10px;
+  color: rgba(129, 154, 136, 0.3);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
 .control-panel {
-  padding: 35px 30px;
+  padding: 38px 30px;
   border-right: 1px solid var(--line);
+  background: rgba(246, 232, 227, 0.55);
   display: flex;
   flex-direction: column;
 }
@@ -225,7 +310,7 @@ a:focus-visible {
 
 .segmented button {
   height: 40px;
-  border-radius: 3px;
+  border-radius: 12px;
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
@@ -233,7 +318,7 @@ a:focus-visible {
 
 .segmented button:hover,
 .segmented button.active {
-  border-color: var(--green);
+  border-color: var(--green-deep);
   background: var(--green);
   color: #fff;
 }
@@ -255,7 +340,7 @@ a:focus-visible {
   display: flex;
   align-items: center;
   gap: 12px;
-  border-radius: 3px;
+  border-radius: 13px;
   color: var(--muted);
   font-size: 12px;
   text-align: left;
@@ -272,7 +357,8 @@ a:focus-visible {
 .direction-options button:hover,
 .direction-options button.active {
   border-color: rgba(28, 107, 87, 0.45);
-  background: var(--green-soft);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 6px 18px rgba(112, 98, 89, 0.06);
   color: var(--ink);
 }
 
@@ -292,7 +378,7 @@ a:focus-visible {
   display: grid;
   place-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle closest-side, var(--surface) 73%, transparent 74% 99%), conic-gradient(var(--coral) var(--daily), #e5e5dd 0);
+  background: radial-gradient(circle closest-side, #f9f1ed 73%, transparent 74% 99%), conic-gradient(var(--coral) var(--daily), #eadfd9 0);
   text-align: center;
 }
 
@@ -320,7 +406,8 @@ a:focus-visible {
 
 .board-area {
   min-width: 0;
-  padding: 25px 32px 0;
+  padding: 30px 38px 0;
+  background: rgba(255, 253, 249, 0.86);
 }
 
 .board-toolbar {
@@ -365,8 +452,10 @@ a:focus-visible {
 }
 
 .focus-button {
-  border: 0;
-  background: transparent;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
   color: var(--muted);
   cursor: pointer;
   font-size: 11px;
@@ -393,16 +482,17 @@ a:focus-visible {
   aspect-ratio: 1;
   display: grid;
   grid-template-columns: repeat(var(--grid-size), 1fr);
-  gap: 7px;
+  gap: 9px;
 }
 
 .number-grid button {
   min-width: 0;
   position: relative;
-  border: 1px solid #cfd2cc;
-  border-radius: 2px;
-  background: #fff;
-  color: #26332f;
+  border: 1px solid rgba(188, 192, 184, 0.65);
+  border-radius: clamp(9px, 1vw, 15px);
+  background: rgba(255, 255, 255, 0.95);
+  color: #4a554e;
+  box-shadow: 0 6px 15px rgba(95, 104, 96, 0.035);
   cursor: pointer;
   font-family: var(--font-geist-mono), "SFMono-Regular", monospace;
   font-size: clamp(15px, 2.15vw, 29px);
@@ -412,9 +502,10 @@ a:focus-visible {
 }
 
 .number-grid button:hover:not(.done) {
-  border-color: var(--green);
-  background: #f6faf8;
-  transform: translateY(-1px);
+  border-color: var(--green-deep);
+  background: #f5f8f4;
+  box-shadow: 0 9px 20px rgba(92, 112, 98, 0.1);
+  transform: translateY(-2px);
 }
 
 .number-grid button:active {
@@ -422,14 +513,15 @@ a:focus-visible {
 }
 
 .number-grid button.done {
-  border-color: #e4e5df;
-  background: #f0f1ec;
-  color: #b7bbb5;
+  border-color: #ece8e2;
+  background: #f4f2ed;
+  color: #c0beb8;
+  box-shadow: none;
 }
 
 .number-grid button.wrong {
   border-color: var(--coral);
-  background: #fff0ec;
+  background: #fff2ee;
   color: var(--coral);
   animation: nudge 180ms ease;
 }
@@ -448,7 +540,7 @@ a:focus-visible {
   z-index: 4;
   border-radius: 50%;
   background: var(--coral);
-  box-shadow: 0 0 0 4px rgba(228, 109, 82, 0.15);
+  box-shadow: 0 0 0 5px rgba(223, 155, 142, 0.18);
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -513,7 +605,7 @@ a:focus-visible {
 .progress-track span {
   height: 100%;
   display: block;
-  background: var(--green);
+  background: linear-gradient(90deg, var(--green), var(--coral));
   transition: width 160ms ease;
 }
 
@@ -528,6 +620,7 @@ a:focus-visible {
 .tips-heading h2 {
   font-size: clamp(32px, 3.6vw, 48px);
   line-height: 1.2;
+  color: #4a554e;
 }
 
 .tip-list {
@@ -543,7 +636,13 @@ a:focus-visible {
 }
 
 .tip-list article > span {
-  color: var(--coral);
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: #b8786c;
   font-family: var(--font-geist-mono), monospace;
   font-size: 11px;
 }
@@ -586,6 +685,9 @@ footer {
   width: min(520px, 100%);
   position: relative;
   padding: 48px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 28px;
   background: var(--surface);
   box-shadow: 0 30px 100px rgba(0, 0, 0, 0.22);
   text-align: center;
@@ -658,8 +760,8 @@ footer {
   height: 48px;
   margin-top: 30px;
   border: 0;
-  border-radius: 2px;
-  background: var(--green);
+  border-radius: 999px;
+  background: var(--green-deep);
   color: #fff;
   cursor: pointer;
   font-size: 12px;
@@ -682,7 +784,7 @@ footer {
   min-height: 100vh;
   display: grid;
   place-items: center;
-  background: #e9e7df;
+  background: #f1ece7;
 }
 
 .focus-mode .topbar,
@@ -697,6 +799,7 @@ footer {
   width: min(850px, calc(100% - 40px));
   margin: 70px auto 30px;
   grid-template-columns: 1fr;
+  border-radius: 32px;
 }
 
 .focus-mode .board-area {
