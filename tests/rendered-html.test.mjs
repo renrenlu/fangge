@@ -30,6 +30,6 @@ test("includes site-specific social metadata", async () => {
   const response = await render();
   const html = await response.text();
   assert.match(html, /property="og:title" content="专注方格"/);
-  assert.match(html, /property="og:image" content="http:\/\/localhost(?::3000)?\/og\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/renrenlu\.github\.io\/fangge\/og\.png"/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
 });
