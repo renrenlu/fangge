@@ -6,6 +6,7 @@ type Direction = "forward" | "backward";
 type Phase = "ready" | "running" | "finished";
 
 const LEVELS = [3, 4, 5, 6];
+const INITIAL_NUMBERS = [17, 4, 22, 9, 1, 13, 25, 8, 19, 6, 11, 3, 20, 15, 24, 5, 18, 2, 14, 23, 10, 21, 7, 16, 12];
 
 function shuffle(size: number) {
   const values = Array.from({ length: size * size }, (_, index) => index + 1);
@@ -23,7 +24,7 @@ function formatTime(ms: number) {
 export default function Home() {
   const [size, setSize] = useState(5);
   const [direction, setDirection] = useState<Direction>("forward");
-  const [numbers, setNumbers] = useState<number[]>(() => shuffle(5));
+  const [numbers, setNumbers] = useState<number[]>(INITIAL_NUMBERS);
   const [phase, setPhase] = useState<Phase>("ready");
   const [current, setCurrent] = useState(1);
   const [errors, setErrors] = useState(0);
